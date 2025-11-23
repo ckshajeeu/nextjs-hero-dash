@@ -20,7 +20,7 @@ export default function PasswordInput({
       name={name}
       variant="bordered"
       endContent={
-        <button className="text-default-400 cursor-pointer translate-y-2" type="button" onClick={toggleVisibility}>
+        <button tabIndex={-1} className="text-default-400 cursor-pointer translate-y-2" type="button" onClick={toggleVisibility}>
           {
             isVisible ? <span className="solar--eye-closed-linear w-6 h-6 translate-y-1" /> :
               <span className="solar--eye-bold w-6 h-6" />

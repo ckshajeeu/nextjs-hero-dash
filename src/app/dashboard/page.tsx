@@ -1,3 +1,5 @@
+"use server"
+
 import { auth } from "@/auth/next-auth"
 import { redirect } from "next/navigation"
 
@@ -10,7 +12,7 @@ export default async function DashboardPage() {
   console.log(session.user)
 
   return (
-    <>{JSON.stringify(session.user)}
+    <>
       Dashboard Page
     </>
   )

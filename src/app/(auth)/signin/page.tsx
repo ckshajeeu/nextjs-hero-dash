@@ -4,14 +4,14 @@ import { Link } from "@heroui/link";
 import { Form } from "@heroui/form";
 import { Input } from "@heroui/input";
 import { Checkbox } from "@heroui/checkbox";
-import PasswordInput from "@/app/components/PasswordInput";
+import PasswordInput from "@/components/password-input";
 import { login } from "@/actions/user.actions";
 import { redirect } from "next/navigation";
-import { auth } from "@/auth/next-auth";
+import { auth, signIn } from "@/auth/next-auth";
 
 export default async function SingInPage() {
   const session = await auth();
-  if (session && session.user) redirect("/dashboard")
+  if (session && session.user) redirect("/dashboard");
 
   async function handleSignIn(formData: FormData) {
     "use server"
@@ -27,6 +27,11 @@ export default async function SingInPage() {
         redirect("/dashboard");
       }
     }
+  }
+
+  async function handleGoogleSignIn(formData: FormData) {
+    "use server"
+    await signIn("google")
   }
 
   return (
@@ -66,12 +71,17 @@ export default async function SingInPage() {
         </div>
 
         <div className="flex flex-col gap-2">
+          <form action={handleGoogleSignIn}>
+            <Button
+              className="w-full"
+              startContent={<span className="flat-color-icons--google w-6 h-6" />}
+              variant="bordered"
+              type="submit">
+              Sign in with Google
+            </Button>
+          </form>
           <Button
-            startContent={<span className="flat-color-icons--google w-6 h-6" />}
-            variant="bordered">
-            Sign in with Google
-          </Button>
-          <Button
+            isDisabled
             startContent={<span className="skill-icons--github-dark w-6 h-6" />} variant="bordered">
             Sign in with Github
           </Button>
@@ -86,6 +96,6 @@ export default async function SingInPage() {
         </div>
 
       </div>
-    </div>
+    </div >
   )
 }

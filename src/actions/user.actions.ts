@@ -50,7 +50,7 @@ export async function getCredentialUserFromDb(email: string, password: string) {
 }
 
 export async function register(
-  email: string, password: string
+  name: string, email: string, password: string
 ) {
   try {
     const existedUser = await getCredentialUserFromDb(email, password);
@@ -59,6 +59,7 @@ export async function register(
       const hash = await bcryptjs.hash(password, 10);
 
       const [insertedUser] = await db.insert(users).values({
+        name: name,
         email: email, password: hash
       }).returning({ id: users.id, email: users.email });
 
